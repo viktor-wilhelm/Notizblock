@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Keep your notes</title>
+
+    <link rel="icon" type="image/vnd.icon" href="./assets/icons/notepad-icon_34386.ico"/>
+    <link rel="stylesheet" type="text/css" media="screen" href="./style.css"/>
+    <link rel="stylesheet" type="text/css" media="screen" href="./styles/style-media.css"/>
+    <link rel="stylesheet" type="text/css" media="screen" href="./styles/standard.css"/>
+    <link rel="stylesheet" type="text/css" media="screen" href="./styles/header.css"/>
+    <link rel="stylesheet" type="text/css" media="screen" href="./styles/footer.css"/>
+ 
+    <script src="./scripts/templateHTML.js"></script>
+    <script src="./script.js"></script>
+    <script src="./scripts/includeHTML.js"></script>
+    <script src="./templates/header.html"></script>
+  </head>
+
+  <body onload="init()">
+    <header class="navBar" w3-include-html="./templates/header.html"></header>
+
+    <section class="headline">
+      <h1 id="yourNotes" class="yourNotes">Your Notes</h1>
+
+      <div class="alertTextNone" id="alertText">
+        <h1>Fill in the fields.</h1>
+      </div>
+
+      <form class="contAddNote" onsubmit="addNotes(); return false;">
+        <input
+          required
+          onclick="showInputBox()"
+          class="inputTitel"
+          id="title"
+          type="text"
+          placeholder="Title"
+        />
+        <textarea
+          required
+          class="inputNote dNone"
+          id="note"
+          type="text"
+          placeholder="Take a note"
+          cols="30"
+          rows="4"
+        ></textarea>
+        <button class="buttonAddNote dNone" id="btnNote">+</button>
+      </form>
+    </section>
+
+    <div class="content" id="content"></div>
+
+    <div id="removedContent" class="dNone content"></div>
+
+    <div onclick="binArea()" class="partForBin">
+      <img
+        src="./assets/icons/red-trash-can-icon.svg"
+        class="trashBinOutline"
+        alt="mobile Menu"
+      />
+    </div>
+    <div onclick="backToNotes()" class="backNotes">
+      <img
+        src="./assets/icons/invention-icon.svg"
+        class="trashBinOutline"
+        alt="mobile Menu"
+      />
+    </div>
+
+    <footer class="footer" w3-include-html="./templates/footer.html"></footer>
+  </body>
+</html>
