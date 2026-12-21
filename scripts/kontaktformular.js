@@ -29,9 +29,16 @@ window.onTurnstileSuccess = (token) => { turnstileToken = token; };
 window.onTurnstileExpired = () => { turnstileToken = ""; };
 window.onTurnstileError = () => { turnstileToken = ""; };
 
+/** The default widget text is clipped in the narrow form column of small phones. */
+function applyCompactTurnstile() {
+  const widget = document.querySelector(".cf-turnstile");
+  if (widget && window.matchMedia("(max-width: 480px)").matches) widget.dataset.size = "compact";
+}
+
 /** Loads the Turnstile script on the first interaction with the form. */
 function handleLoadTurnstile() {
   if (IS_LOCAL_DEV || document.querySelector(`script[src="${TURNSTILE_SRC}"]`)) return;
+  applyCompactTurnstile();
   const script = document.createElement("script");
   script.src = TURNSTILE_SRC;
   script.async = true;
