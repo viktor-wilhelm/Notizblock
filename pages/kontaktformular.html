@@ -17,7 +17,7 @@
   </head>
 
   <body onload="initKontaktformular()">
-    <form onsubmit="sendMail(event)">
+    <form onsubmit="handleSendMail(event)">
       <div class="contact-form">
         <h1>Kontaktformular</h1>
         <div class="person-data">
@@ -49,7 +49,10 @@
           name="message"
           required
         ></textarea>
-        <button type="submit" value="Senden" class="button">Senden</button>
+        <div class="contact-form__honeypot" aria-hidden="true">
+          <label for="website">Website</label>
+          <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" />
+        </div>
         <div class="contact-checkbox">
           <div class="datasecurity-checkbox">
             <input
@@ -60,12 +63,21 @@
             />
             <label for="datasecurity">Datenschutzrichtlinien gelesen*</label>
           </div>
-          <div class="newsletter-checkbox">
-            <input type="checkbox" id="newsletter" name="newsletter" />
-            <label for="newsletter">Newsletter erhalten</label>
-          </div>
         </div>
         <p>*notwendige Angaben</p>
+        <!-- Turnstile bot check (public site key; the secret lives in the Worker as TURNSTILE_SECRET) -->
+        <div
+          class="cf-turnstile"
+          data-sitekey="0x4AAAAAAG6k5cuyn2zxBEJ8"
+          data-theme="light"
+          data-language="de"
+          data-callback="onTurnstileSuccess"
+          data-error-callback="onTurnstileError"
+          data-expired-callback="onTurnstileExpired"
+          data-timeout-callback="onTurnstileExpired"
+        ></div>
+        <button type="submit" value="Senden" class="button">Senden</button>
+        <div id="form-status" class="contact-form__status" role="status" aria-live="polite"></div>
       </div>
     </form>
 
