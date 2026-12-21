@@ -53,6 +53,18 @@
           <label for="website">Website</label>
           <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" />
         </div>
+        <div class="contact-checkbox">
+          <div class="datasecurity-checkbox">
+            <input
+              type="checkbox"
+              id="datasecurity"
+              name="datasecurity"
+              required
+            />
+            <label for="datasecurity">Datenschutzrichtlinien gelesen*</label>
+          </div>
+        </div>
+        <p>*notwendige Angaben</p>
         <!-- Turnstile bot check (public site key; the secret lives in the Worker as TURNSTILE_SECRET) -->
         <div
           class="cf-turnstile"
@@ -66,18 +78,6 @@
         ></div>
         <button type="submit" value="Senden" class="button">Senden</button>
         <div id="form-status" class="contact-form__status" role="status" aria-live="polite"></div>
-        <div class="contact-checkbox">
-          <div class="datasecurity-checkbox">
-            <input
-              type="checkbox"
-              id="datasecurity"
-              name="datasecurity"
-              required
-            />
-            <label for="datasecurity">Datenschutzrichtlinien gelesen*</label>
-          </div>
-        </div>
-        <p>*notwendige Angaben</p>
       </div>
     </form>
 
