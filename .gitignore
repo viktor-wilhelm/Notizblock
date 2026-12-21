@@ -1,0 +1,13 @@
+# Dependencies
+node_modules/
+
+# Secrets and local Worker state (SMTP_PASS and TURNSTILE_SECRET live only as Worker secrets)
+.env
+.env.*
+.dev.vars
+.wrangler/
+
+# OS / logs
+.DS_Store
+Thumbs.db
+*.log
